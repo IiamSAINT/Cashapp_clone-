@@ -1,0 +1,1578 @@
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --text-muted: #888888;
+  --cash-green: #00D632;
+  --cash-green-hover: #00B029;
+  --surface-color: #1F1F1F;
+  --border-color: #333333;
+  --nav-height: 60px;
+  --header-height: 60px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 20px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: white;
+  color: black;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+/* Layout Utils */
+.full-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: calc(var(--nav-height) + var(--safe-area-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Components: Top Nav */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.nav-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--surface-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  pointer-events: auto;
+  transition: opacity 0.2s;
+}
+
+.nav-icon-btn:active {
+  opacity: 0.7;
+  transform: scale(0.95);
+}
+
+/* Components: Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--nav-height) + var(--safe-area-bottom));
+  background-color: white;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-top: 8px;
+  z-index: 100;
+  padding-bottom: var(--safe-area-bottom);
+  border-top: 1px solid #eee;
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  height: 50px;
+  gap: 2px;
+}
+
+.bottom-nav-item.active {
+  color: #000;
+}
+
+.bottom-nav-label {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.center-pay-btn-container {
+  position: relative;
+  top: -4px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.center-pay-btn {
+  width: 48px;
+  height: 48px;
+  background-color: var(--cash-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.center-pay-btn:active {
+  transform: scale(0.95);
+}
+
+/* Screen: Keypad (Home/Pay) */
+.keypad-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 100vh;
+  padding-top: 60px;
+  /* Safe space for StatusBar */
+}
+
+.amount-display-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.amount-text {
+  font-weight: 700;
+  letter-spacing: -2px;
+  display: flex;
+  align-items: baseline;
+}
+
+.currency-selector {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: white;
+}
+
+.keypad-container {
+  padding: 0 24px 20px;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.keypad-btn {
+  height: 60px;
+  font-size: 28px;
+  font-weight: 600;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+  color: white;
+}
+
+.keypad-btn:active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.action-buttons-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.action-btn {
+  height: 52px;
+  border-radius: 26px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s;
+}
+
+.active-press:active {
+  transform: scale(0.96);
+}
+
+/* Screen: Money Page */
+.money-screen {
+  background-color: white;
+  color: black;
+  padding: 60px 20px 20px;
+  min-height: 100vh;
+}
+
+.money-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.balance-card {
+  margin-bottom: 20px;
+}
+
+.balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.balance-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #666;
+}
+
+.routing-link {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #999;
+}
+
+.balance-amount {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.balance-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.balance-btn {
+  flex: 0;
+  padding: 12px 24px;
+  background: #f2f2f2;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 700;
+  color: black;
+  white-space: nowrap;
+}
+
+.balance-btn:active {
+  background: #e5e5e5;
+  transform: scale(0.97);
+}
+
+/* Money Tiles Grid */
+.tiles-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.money-tile {
+  background: #f7f7f7;
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.money-tile:active {
+  transform: scale(0.97);
+}
+
+.tile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tile-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tile-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.tile-sub {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+}
+
+.sparkline-container {
+  height: 30px;
+  width: 80%;
+  margin-bottom: 4px;
+}
+
+/* Add Cash Bottom Sheet */
+.bottom-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.2s ease;
+}
+
+.bottom-sheet {
+  width: 100%;
+  background: white;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px;
+  padding-bottom: 32px;
+  animation: slideUp 0.3s ease;
+}
+
+.bottom-sheet-title {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  color: black;
+}
+
+.preset-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.preset-btn {
+  height: 48px;
+  border-radius: 24px;
+  background: #f2f2f2;
+  font-size: 16px;
+  font-weight: 700;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.preset-btn:active {
+  background: #e5e5e5;
+}
+
+.preset-btn.selected {
+  background: #e0f5e5;
+  color: var(--cash-green);
+}
+
+.green-btn {
+  width: 100%;
+  height: 52px;
+  background: var(--cash-green);
+  color: white;
+  border-radius: 26px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.green-btn:active {
+  background: var(--cash-green-hover);
+  transform: scale(0.98);
+}
+
+/* Deposit Amount Screen */
+.deposit-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.2s ease;
+}
+
+.deposit-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.deposit-close {
+  position: absolute;
+  left: 20px;
+  color: var(--cash-green);
+  font-size: 24px;
+}
+
+.deposit-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: black;
+}
+
+.deposit-amount-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deposit-amount {
+  font-size: 64px;
+  font-weight: 700;
+  color: var(--cash-green);
+  display: flex;
+  align-items: baseline;
+}
+
+.deposit-dollar-sign {
+  font-size: 36px;
+  margin-right: 2px;
+}
+
+.deposit-keypad {
+  padding: 0 40px 12px;
+}
+
+.deposit-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.deposit-key {
+  height: 56px;
+  font-size: 24px;
+  font-weight: 500;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+}
+
+.deposit-key:active {
+  background: #f2f2f2;
+}
+
+.deposit-footer {
+  padding: 12px 20px 32px;
+}
+
+/* Success Screen */
+.success-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  animation: fadeIn 0.3s ease;
+}
+
+.success-check {
+  width: 64px;
+  height: 64px;
+  background: var(--cash-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.success-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: black;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.promo-card {
+  width: 100%;
+  border: 2px dashed #ccc;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.promo-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: black;
+  margin: 0 0 12px;
+}
+
+.promo-card button {
+  background: #f2f2f2;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: black;
+}
+
+.success-footer {
+  position: absolute;
+  bottom: 32px;
+  left: 20px;
+  right: 20px;
+}
+
+/* Pay Flow */
+.pay-screen {
+  background: white;
+  color: black;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 60px;
+  /* Safe space for StatusBar */
+}
+
+.pay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.pay-amount-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pay-amount-text {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pay-bank {
+  font-size: 11px;
+  color: #999;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pay-button {
+  background: var(--cash-green);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pay-fields {
+  padding: 0 16px;
+}
+
+.pay-field-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 12px 0;
+}
+
+.pay-field-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #999;
+  width: 36px;
+}
+
+.pay-field-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: black;
+  background: transparent;
+  font-family: inherit;
+}
+
+.pay-field-input::placeholder {
+  color: #ccc;
+}
+
+.send-as-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 12px;
+  overflow-x: auto;
+}
+
+.send-as-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #999;
+  white-space: nowrap;
+}
+
+.send-as-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.send-as-btn.active {
+  background: var(--cash-green);
+  color: white;
+}
+
+.send-as-btn.inactive {
+  background: #f2f2f2;
+  color: black;
+}
+
+.suggested-header {
+  font-size: 11px;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 1px;
+  padding: 16px 16px 12px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.contact-item:active {
+  background: #fafafa;
+}
+
+.contact-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: white;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.contact-verified {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 16px;
+  height: 16px;
+  background: var(--cash-green);
+  border-radius: 50%;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-name {
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+}
+
+.contact-tag {
+  font-size: 13px;
+  color: #999;
+  display: block;
+}
+
+.contact-download {
+  color: #999;
+}
+
+/* PIN Screen */
+.pin-screen {
+  background: white;
+  color: black;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 60px;
+  /* Safe space for StatusBar */
+}
+
+.pin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.pin-title {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.pin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e0e0e0;
+}
+
+.pin-dot.filled {
+  background: black;
+}
+
+.pin-keypad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 40px;
+}
+
+.pin-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.pin-key {
+  height: 64px;
+  font-size: 28px;
+  font-weight: 500;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32px;
+}
+
+.pin-key:active {
+  background: #f2f2f2;
+}
+
+/* Stocks/Investing Page */
+.stocks-screen {
+  background: white;
+  color: black;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+.stocks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+
+.stocks-header-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.back-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4361EE;
+}
+
+.stocks-search {
+  margin: 0 20px 24px;
+  background: #f2f2f2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stocks-search-text {
+  font-size: 15px;
+  color: #999;
+  font-weight: 500;
+}
+
+.stocks-hero {
+  padding: 0 20px;
+  margin-bottom: 24px;
+}
+
+.stocks-hero h2 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.stocks-hero p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.stocks-buy-btn {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 24px 20px;
+  height: 52px;
+  background: var(--cash-green);
+  color: white;
+  border-radius: 26px;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 52px;
+}
+
+.stocks-buy-btn:active {
+  background: var(--cash-green-hover);
+  transform: scale(0.98);
+}
+
+/* News Carousel */
+.news-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 20px 16px;
+}
+
+.news-card {
+  min-width: 260px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.news-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eee;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.news-avatar.blue {
+  background: #4361EE;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.news-source {
+  font-size: 11px;
+  font-weight: 700;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.news-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Category Tiles */
+.category-tiles {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 20px 20px;
+}
+
+.category-tile {
+  min-width: 100px;
+  height: 100px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.category-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 6px;
+}
+
+.category-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Most Traded Section */
+.most-traded {
+  padding: 0 20px;
+}
+
+.most-traded-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.most-traded-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.stock-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stock-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.stock-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.stock-change {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Stock Detail Page */
+.stock-detail-screen {
+  background: white;
+  color: black;
+  min-height: 100vh;
+}
+
+.stock-detail-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.stock-detail-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #4361EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+.stock-detail-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.stock-detail-change {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e53935;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stock-chart {
+  height: 200px;
+  padding: 20px;
+  position: relative;
+}
+
+.stock-chart svg {
+  width: 100%;
+  height: 100%;
+}
+
+.time-filters {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+
+.time-filter-btn {
+  font-size: 13px;
+  font-weight: 700;
+  color: #999;
+  padding: 6px 14px;
+  border-radius: 16px;
+}
+
+.time-filter-btn.active {
+  color: black;
+  background: #f2f2f2;
+}
+
+.stock-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  margin-bottom: 24px;
+}
+
+.stock-action-btn {
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  background: #4361EE;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.stock-action-btn:active {
+  opacity: 0.9;
+  transform: scale(0.97);
+}
+
+.stock-action-btn.icon-only {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.stock-news-section {
+  padding: 0 20px 100px;
+}
+
+.stock-news-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.stock-news-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #4361EE;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stock-news-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+}
+
+/* Buy Stock Sheet */
+.buy-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.2s ease;
+}
+
+.buy-sheet {
+  width: 100%;
+  background: white;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 20px 32px;
+  animation: slideUp 0.3s ease;
+}
+
+.buy-sheet-header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.buy-sheet-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: black;
+}
+
+.buy-sheet-subtitle {
+  font-size: 13px;
+  color: #999;
+  margin-bottom: 4px;
+}
+
+.buy-sheet-link {
+  font-size: 13px;
+  color: var(--cash-green);
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: block;
+  text-align: center;
+}
+
+/* Card Screen */
+.card-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  background: black;
+  min-height: 100vh;
+  color: white;
+}
+
+.screen-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.digital-card {
+  width: 320px;
+  height: 200px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+.card-chip {
+  width: 45px;
+  height: 34px;
+  background: linear-gradient(90deg, #e6cfa8, #bba377);
+  border-radius: 6px;
+  opacity: 0.8;
+}
+
+.card-number {
+  font-family: monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+.card-visa {
+  font-weight: bold;
+  font-size: 20px;
+  font-style: italic;
+  color: white;
+}
+
+.card-signature {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  font-family: "Brush Script MT", cursive;
+  font-size: 24px;
+  transform: rotate(-5deg);
+  opacity: 0.6;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.pill-btn {
+  background: #1f1f1f;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+}
+
+.pill-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #1f1f1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.boosts-section {
+  width: 100%;
+  padding-left: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  padding-right: 24px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.section-action {
+  color: var(--cash-green);
+  font-weight: bold;
+}
+
+.boost-carousel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  padding-right: 24px;
+}
+
+.boost-card {
+  min-width: 140px;
+  height: 180px;
+  background: #1f1f1f;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.boost-card.add {
+  border: 2px dashed #333;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+.boost-icon {
+  width: 40px;
+  height: 40px;
+  background: #333;
+  border-radius: 50%;
+}
+
+.boost-discount {
+  color: var(--cash-green);
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.boost-name {
+  font-weight: bold;
+}
+
+/* Activity Screen */
+.activity-screen {
+  padding: 60px 24px 24px;
+  background: black;
+  color: white;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 24px;
+}
+
+.search-bar {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.search-input {
+  width: 100%;
+  background: #1f1f1f;
+  border: none;
+  padding: 12px 12px 12px 44px;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.search-icon-pos {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.activity-avatar {
+  width: 48px;
+  height: 48px;
+  background: #1f1f1f;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16px;
+  overflow: hidden;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-name {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.activity-date {
+  display: block;
+  color: #888;
+  font-size: 14px;
+}
+
+.activity-amount {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.amount-pos {
+  color: var(--cash-green);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Market Watch ticker at bottom */
+.market-ticker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #f2f2f2;
+}
+
+.ticker-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ticker-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #999;
+}
